@@ -16,7 +16,7 @@
 
     <style>
         /* =========================================================
-        1. THEME VARIABLES & GLASSMORPHISM TOKENS
+1. THEME VARIABLES & GLASSMORPHISM TOKENS
         ========================================================= */
         :root {
             --bg-base: linear-gradient(135deg, #e8f5ff 0%, #dbeeff 45%, #fce7f3 100%);
@@ -159,6 +159,161 @@
             transition: all 0.45s ease;
         }
 
+        /* Minimal Luxury Admin Button */
+        .admin-luxury-btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.025em;
+            color: #0f172a;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 14px rgba(15, 23, 42, 0.06);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .admin-luxury-btn i {
+            color: #b45309;
+            font-size: 12.5px;
+            transition: transform 0.28s ease, color 0.28s ease;
+        }
+        .admin-luxury-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+            transform: skewX(-18deg);
+            transition: left 0.55s ease;
+            pointer-events: none;
+        }
+        .admin-luxury-btn:hover {
+            transform: translateY(-1px);
+            border-color: rgba(15, 23, 42, 0.22);
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 8px 22px rgba(15, 23, 42, 0.10);
+        }
+        .admin-luxury-btn:hover::before {
+            left: 140%;
+        }
+        .admin-luxury-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        html[data-theme="dark"] .admin-luxury-btn,
+        body.dark-mode .admin-luxury-btn {
+            color: #f1f5f9;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 16px rgba(0, 0, 0, 0.25);
+        }
+        html[data-theme="dark"] .admin-luxury-btn i,
+        body.dark-mode .admin-luxury-btn i {
+            color: #e2c792;
+        }
+        html[data-theme="dark"] .admin-luxury-btn::before,
+        body.dark-mode .admin-luxury-btn::before {
+            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
+        }
+        html[data-theme="dark"] .admin-luxury-btn:hover,
+        body.dark-mode .admin-luxury-btn:hover {
+            background: rgba(30, 41, 59, 0.85);
+            border-color: rgba(226, 199, 146, 0.42);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 18px rgba(226, 199, 146, 0.08);
+        }
+        html[data-theme="dark"] .admin-luxury-btn:hover i,
+        body.dark-mode .admin-luxury-btn:hover i {
+            color: #f5dfb0;
+            transform: scale(1.08);
+        }
+
+        /* Minimal Luxury Classic Version Button */
+        .classic-luxury-btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 24px 12px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 24px rgba(15, 23, 42, 0.08);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .classic-luxury-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+            transform: skewX(-18deg);
+            transition: left 0.55s ease;
+            pointer-events: none;
+        }
+        .classic-luxury-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(15, 23, 42, 0.25);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 14px 30px rgba(15, 23, 42, 0.12);
+        }
+        .classic-luxury-btn:hover::before {
+            left: 140%;
+        }
+        html[data-theme="dark"] .classic-luxury-btn,
+        body.dark-mode .classic-luxury-btn {
+            background: rgba(15, 23, 42, 0.72);
+            border-color: rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 28px rgba(0, 0, 0, 0.32);
+        }
+        html[data-theme="dark"] .classic-luxury-btn::before,
+        body.dark-mode .classic-luxury-btn::before {
+            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
+        }
+        html[data-theme="dark"] .classic-luxury-btn:hover,
+        body.dark-mode .classic-luxury-btn:hover {
+            border-color: rgba(226, 199, 146, 0.45);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 20px rgba(226, 199, 146, 0.1);
+        }
+        .classic-luxury-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #b45309;
+            background: rgba(15, 23, 42, 0.04);
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            flex-shrink: 0;
+            transition: transform 0.28s ease;
+        }
+        html[data-theme="dark"] .classic-luxury-icon,
+        body.dark-mode .classic-luxury-icon {
+            color: #e2c792;
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(226, 199, 146, 0.28);
+        }
+        .classic-luxury-btn:hover .classic-luxury-icon {
+            transform: scale(1.06);
+        }
+
         .header-logo-transparent {
             background: transparent; border: none; box-shadow: none; padding: 0;
             display: flex; align-items: center; justify-content: center;
@@ -166,6 +321,38 @@
         .header-logo-transparent img {
             background: transparent; border: none; box-shadow: none;
             mix-blend-mode: normal; filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.08));
+        }
+
+        /* Frameless Marquee Logo (no circle, pill, border, bg, or box-shadow) */
+        .marquee-logo-frameless {
+            height: 36px;
+            width: auto;
+            max-width: 120px;
+            object-fit: contain;
+            flex-shrink: 0;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.28));
+            transition: transform 0.25s ease, filter 0.25s ease;
+            user-select: none;
+        }
+        .marquee-logo-frameless:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 4px 14px rgba(244, 114, 182, 0.35));
+        }
+        @media (min-width: 640px) {
+            .marquee-logo-frameless {
+                height: 40px;
+            }
+        }
+        .marquee-divider {
+            width: 1px;
+            height: 22px;
+            flex-shrink: 0;
+            background: linear-gradient(to bottom, transparent, rgba(148, 163, 184, 0.45), transparent);
         }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -184,7 +371,7 @@
         }
 
         /* =========================================================
-        2. SPA PAGE TRANSITIONS
+2. SPA PAGE TRANSITIONS
         ========================================================= */
         .app-page {
             animation: pageFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
@@ -195,17 +382,32 @@
         }
 
         /* =========================================================
-        3. HERO BANNER (SHARED BY ALL PAGES)
+3. HERO BANNER (SHARED BY ALL PAGES)
         ========================================================= */
-        .hero-perspective { perspective: 1200px; }
+        .hero-perspective {
+            perspective: 1200px;
+            width: 100%;
+            position: relative;
+            margin-top: 0 !important;
+        }
         .hero-banner-card {
             position: relative; overflow: hidden;
             aspect-ratio: 3 / 1; min-height: 170px;
-            border-radius: var(--radius-card);
+            border-radius: 0;
             transform-style: preserve-3d;
-            transition: transform 0.16s ease-out, box-shadow 0.35s ease;
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 18px 46px rgba(56, 189, 248, 0.18), 0 8px 24px rgba(244, 114, 182, 0.12);
+            transition: transform 0.16s ease-out;
+            border: none;
+            box-shadow: none;
+        }
+        .hero-unified-marquee {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0;
+            box-shadow: none;
+            width: 100%;
         }
         .hero-banner-card::after {
             content: ''; position: absolute; top: -50%; left: -75%;
@@ -255,7 +457,7 @@
         }
 
         /* =========================================================
-        4. CAPSULE NAVIGATION BAR
+4. CAPSULE NAVIGATION BAR
         ========================================================= */
         .pill-nav-rail {
             background: var(--pill-bar-bg);
@@ -264,27 +466,63 @@
             border: 1px solid var(--glass-border);
             box-shadow: 0 10px 30px rgba(56, 189, 248, 0.10), 0 4px 12px rgba(15, 23, 42, 0.04);
             border-radius: 999px;
-            padding: 8px 16px;
-            display: flex; align-items: center; gap: 6px;
-            overflow-x: auto; max-width: 100%;
+            width: 100%;
+            max-width: 100%;
+            padding: clamp(5px, 0.7vw, 8px) clamp(8px, 1.1vw, 14px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            gap: clamp(2px, 0.5vw, 6px);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             transition: all 0.45s ease;
         }
-        .pill-nav-divider { width: 1.5px; height: 24px; background: var(--pill-divider); margin: 0 6px; flex-shrink: 0; }
+        .pill-nav-divider {
+            width: 1.5px;
+            height: clamp(18px, 2vw, 24px);
+            background: var(--pill-divider);
+            margin: 0 clamp(2px, 0.4vw, 6px);
+            flex: 0 0 auto;
+        }
         .pill-nav-menu-btn {
-            display: inline-flex; align-items: center; gap: 7px;
-            padding: 8px 12px; border-radius: 999px;
-            font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
-            color: var(--text-main); white-space: nowrap; cursor: pointer;
-            transition: all 0.2s ease; flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(3px, 0.45vw, 6px);
+            padding: clamp(6px, 0.7vw, 9px) clamp(7px, 1.05vw, 14px);
+            border-radius: 999px;
+            font-size: clamp(9.5px, 0.92vw, 12.5px);
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: var(--text-main);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex: 0 0 auto;
         }
         .pill-nav-menu-btn:hover { background: rgba(244, 63, 94, 0.08); }
         .pill-nav-btn {
-            display: inline-flex; align-items: center; gap: 7px;
-            padding: 9px 18px; border-radius: 999px;
-            font-size: 12.5px; font-weight: 700; letter-spacing: 0.45px;
-            color: var(--pill-text); white-space: nowrap;
-            transition: all 0.25s ease; cursor: pointer; flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(3px, 0.45vw, 6px);
+            padding: clamp(6px, 0.7vw, 9px) clamp(7px, 1.05vw, 14px);
+            border-radius: 999px;
+            font-size: clamp(9.5px, 0.92vw, 12.5px);
+            font-weight: 700;
+            letter-spacing: 0.35px;
+            color: var(--pill-text);
+            white-space: nowrap;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            flex: 1 1 auto;
             text-transform: uppercase;
+        }
+        .pill-nav-btn i,
+        .pill-nav-menu-btn i {
+            font-size: clamp(10px, 0.95vw, 13px);
+            flex-shrink: 0;
         }
         .pill-nav-btn:hover:not(.active) {
             color: var(--text-main); background: rgba(148, 163, 184, 0.14); transform: translateY(-1px);
@@ -296,8 +534,44 @@
         .pill-nav-btn.active i { color: #38bdf8; }
         html[data-theme="dark"] .pill-nav-btn.active i { color: #0f172a; }
 
+        @media (max-width: 1024px) {
+            .pill-nav-rail {
+                padding: 6px 10px;
+                gap: 4px;
+            }
+            .pill-nav-btn,
+            .pill-nav-menu-btn {
+                padding: 7px 10px;
+                font-size: 11px;
+                gap: 5px;
+                letter-spacing: 0.2px;
+            }
+            .pill-nav-divider {
+                margin: 0 3px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .pill-nav-rail {
+                padding: 5px 8px;
+                gap: 3px;
+                justify-content: flex-start;
+            }
+            .pill-nav-btn,
+            .pill-nav-menu-btn {
+                padding: 6px 9px;
+                font-size: 10px;
+                gap: 4px;
+                flex: 0 0 auto;
+            }
+            .pill-nav-btn i,
+            .pill-nav-menu-btn i {
+                font-size: 10.5px;
+            }
+        }
+
         /* =========================================================
-        5. GAPLESS SEAMLESS PASTEL RGB MARQUEE
+5. GAPLESS SEAMLESS PASTEL RGB MARQUEE
         ========================================================= */
         .marquee-box {
             overflow: hidden; white-space: nowrap; position: relative;
@@ -315,14 +589,20 @@
         .marquee-rgb-text {
             display: inline-block; padding-right: 2.5rem;
             font-weight: 700; letter-spacing: 0.8px;
-            background: linear-gradient(90deg, #ff6b9d 0%, #c084fc 18%, #38bdf8 38%, #34d399 58%, #fbbf24 78%, #fb7185 92%, #ff6b9d 100%);
+            background: linear-gradient(90deg, #0284c7 0%, #38bdf8 25%, #0ea5e9 50%, #7dd3fc 75%, #0284c7 100%);
             background-size: 300% auto; color: transparent;
             background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             animation: rgbShift 5.5s linear infinite;
         }
+        html[data-theme="dark"] .marquee-rgb-text,
+        body.dark-mode .marquee-rgb-text {
+            background: linear-gradient(90deg, #e0f2fe 0%, #7dd3fc 25%, #ffffff 50%, #38bdf8 75%, #e0f2fe 100%);
+            background-size: 300% auto; color: transparent;
+            background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
 
         /* =========================================================
-        6. CHAT HUB, GALLERY, PROJECTS & PORTFOLIO
+6. CHAT HUB, GALLERY, PROJECTS & PORTFOLIO
         ========================================================= */
         .chat-card-box {
             background: var(--chat-card-bg); border: 1px solid var(--glass-border);
@@ -432,7 +712,7 @@
         .award-action-btn:hover { transform: translateY(-2px) scale(1.04); }
 
         /* =========================================================
-        7. AWARD & ACTIVITIES TOPIC CARDS
+7. AWARD & ACTIVITIES TOPIC CARDS
         ========================================================= */
         .award-topic-card {
             background: var(--glass-bg);
@@ -503,7 +783,7 @@
         }
 
         /* =========================================================
-        8. TOGGLES, MODALS & WARP OVERLAY
+8. TOGGLES, MODALS & WARP OVERLAY
         ========================================================= */
         .kt-switch { position: relative; display: inline-block; width: 62px; height: 32px; flex-shrink: 0; }
         .kt-switch input { opacity: 0; width: 0; height: 0; }
@@ -562,7 +842,7 @@
         .kt-chat-fade-out { opacity: 0 !important; transform: translateY(-6px) scale(0.97) !important; transition: opacity 0.5s ease, transform 0.5s ease !important; }
     </style>
 </head>
-<body class="flex flex-col min-h-screen dark-mode">
+<body class="flex flex-col min-h-screen dark-mode overflow-x-clip">
 
     <!-- Scroll Progress Bar -->
     <div id="scrollProgress" class="scroll-progress-bar"></div>
@@ -575,8 +855,8 @@
     </div>
 
     <!-- Watermark Logo -->
-    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
-         onerror="this.style.display='none'"
+    <img data-gdrive-logo="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+         src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
          alt="" aria-hidden="true" class="bg-watermark">
 
     <!-- =========================================================
@@ -586,8 +866,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
             <button type="button" data-page="home" class="js-page-trigger flex items-center gap-3 group shrink-0 text-left cursor-pointer">
                 <div class="header-logo-transparent w-11 h-11 shrink-0">
-                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
-                         onerror="this.style.display='none'"
+                    <img data-gdrive-logo="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          alt="KT ARCHIVES Logo"
                          class="w-full h-full object-contain group-hover:scale-105 transition">
                 </div>
@@ -602,8 +882,7 @@
                         class="w-10 h-10 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-600/80 shadow-sm flex items-center justify-center text-sky-600 dark:text-sky-300 hover:scale-105 transition cursor-pointer shrink-0">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
-                <button id="openAdminBtn" type="button"
-                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 shadow-md shadow-pink-300/40 hover:scale-105 transition cursor-pointer shrink-0">
+                <button id="openAdminBtn" type="button" class="admin-luxury-btn">
                     <i class="fa-solid fa-shield-halved"></i>
                     <span class="hidden sm:inline" data-i18n="adminBtn">ระบบหลังบ้าน</span>
                     <span class="sm:hidden">หลังบ้าน</span>
@@ -619,68 +898,73 @@
     <!-- =========================================================
          PAGE 1: HOME (#page-home)
     ========================================================= -->
-    <main id="page-home" class="app-page flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6 sm:space-y-8">
+    <main id="page-home" class="app-page flex-1 w-full pt-0 pb-5 sm:pb-7 space-y-6 sm:space-y-8">
         <div id="home-top"></div>
 
-        <!-- HERO BANNER -->
-        <section class="hero-perspective">
-            <div class="hero-banner-card js-hero-tilt w-full relative">
-                <div class="hero-glare"></div>
-                <div class="hero-particles"></div>
-                <div class="online-badge">
-                    <span class="online-dot"></span>
-                    <span>SYSTEM ONLINE</span>
+        <!-- UNIFIED FULL-BLEED HERO BANNER + MARQUEE -->
+        <section class="w-full rounded-none border-0 shadow-none overflow-hidden !mt-0">
+            <div class="hero-perspective">
+                <div class="hero-banner-card js-hero-tilt w-full relative rounded-none border-0 shadow-none">
+                    <div class="hero-glare"></div>
+                    <div class="hero-particles"></div>
+                    <div class="online-badge">
+                        <span class="online-dot"></span>
+                        <span>SYSTEM ONLINE</span>
+                    </div>
+                    <img src="https://lh3.googleusercontent.com/d/1INe1xS4F22h1Ex_aST8e0n1f5RRZBiXK"
+                         onerror="this.src='https://placehold.co/1200x400/bae6fd/0f172a?text=KT+ARCHIVES'"
+                         alt="KT ARCHIVES Hero Banner"
+                         class="w-full h-full object-cover">
                 </div>
-                <img src="https://lh3.googleusercontent.com/d/1INe1xS4F22h1Ex_aST8e0n1f5RRZBiXK"
-                     onerror="this.src='https://placehold.co/1200x400/bae6fd/0f172a?text=KT+ARCHIVES'"
-                     alt="KT ARCHIVES Hero Banner"
-                     class="w-full h-full object-cover">
             </div>
-        </section>
-
-        <!-- CAPSULE NAVIGATION BAR (HOME — BELOW HERO BANNER) -->
-        <nav aria-label="Main Navigation" class="w-full flex justify-center">
-            <div class="pill-nav-rail no-scrollbar">
-                <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
-                    <i class="fa-solid fa-bars text-rose-500"></i>
-                    <span>MENU</span>
-                </button>
-                <span class="pill-nav-divider" aria-hidden="true"></span>
-                <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn active"><i class="fa-solid fa-house"></i><span>HOME</span></button>
-                <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
-                <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
-                <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
-                <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
-                <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
-                <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
-                <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
-            </div>
-        </nav>
-
-        <!-- MARQUEE -->
-        <section class="glass-card px-4 py-2.5 flex items-center gap-3 overflow-hidden">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-sky-400 to-pink-400 text-white shrink-0 shadow-sm">
-                <i class="fa-solid fa-bullhorn mr-1"></i>UPDATE
-            </span>
-            <div class="marquee-box flex-1">
-                <div class="marquee-track">
-                    <span class="marquee-rgb-text text-sm sm:text-base">
-                        Welcome to WWW . KITTITUT ARCHIVES DEVELOPPER BY KITTITUT CHIMRAUNG &nbsp;&bull;&nbsp; Welcome to WWW . KITTITUT ARCHIVES DEVELOPPER BY KITTITUT CHIMRAUNG &nbsp;&bull;&nbsp;
-                    </span>
-                    <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
-                        Welcome to WWW . KITTITUT ARCHIVES DEVELOPPER BY KITTITUT CHIMRAUNG &nbsp;&bull;&nbsp; Welcome to WWW . KITTITUT ARCHIVES DEVELOPPER BY KITTITUT CHIMRAUNG &nbsp;&bull;&nbsp;
-                    </span>
+            <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         alt="KT ARCHIVES"
+                         class="marquee-logo-frameless">
+                    <span class="marquee-divider" aria-hidden="true"></span>
+                    <div class="marquee-box flex-1">
+                        <div class="marquee-track">
+                            <span class="marquee-rgb-text text-sm sm:text-base">
+                                Welcome to WWW . KITTITUT ARCHIVES DEVELOPPER BY KITTITUT CHIMRAUNG &nbsp;&bull;&nbsp; Welcome to WWW . KITTITUT ARCHIVES DEVELOPPER BY KITTITUT CHIMRAUNG &nbsp;&bull;&nbsp;
+                            </span>
+                            <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
+                                Welcome to WWW . KITTITUT ARCHIVES DEVELOPPER BY KITTITUT CHIMRAUNG &nbsp;&bull;&nbsp; Welcome to WWW . KITTITUT ARCHIVES DEVELOPPER BY KITTITUT CHIMRAUNG &nbsp;&bull;&nbsp;
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- INTRO BANNER -->
-        <section id="design" class="overflow-hidden rounded-[24px] shadow-sm shadow-sky-200/30 border border-white/50 dark:border-slate-700/40">
-            <img src="https://lh3.googleusercontent.com/d/1Q2JAPQatmwNkR-54Uct3boFPZvCn2WxO"
-                 onerror="this.src='https://placehold.co/1200x500/fce7f3/0f172a?text=Welcome+to+KT+ARCHIVES'"
-                 alt="Intro Banner"
-                 style="width: 100%; height: auto; display: block; border-radius: 24px;">
-        </section>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
+            <!-- CAPSULE NAVIGATION BAR (HOME — BELOW HERO + MARQUEE) -->
+            <nav aria-label="Main Navigation" class="w-full flex justify-center">
+                <div class="pill-nav-rail no-scrollbar">
+                    <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
+                        <i class="fa-solid fa-bars text-rose-500"></i>
+                        <span>MENU</span>
+                    </button>
+                    <span class="pill-nav-divider" aria-hidden="true"></span>
+                    <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn active"><i class="fa-solid fa-house"></i><span>HOME</span></button>
+                    <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
+                    <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
+                    <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
+                    <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
+                    <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
+                    <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
+                    <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
+                </div>
+            </nav>
+
+            <!-- INTRO BANNER -->
+            <section id="design" class="w-screen relative left-1/2 -translate-x-1/2 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/d/1Q2JAPQatmwNkR-54Uct3boFPZvCn2WxO"
+                     onerror="this.src='https://placehold.co/1200x500/fce7f3/0f172a?text=Welcome+to+KT+ARCHIVES'"
+                     alt="Intro Banner"
+                     class="w-full h-auto block rounded-none">
+            </section>
 
         <!-- CHAT HUB + ONGOING PROJECTS -->
         <section id="chat-hub" class="glass-card p-5 sm:p-8 space-y-9">
@@ -862,88 +1146,74 @@
                 <div class="portfolio-container-list" id="portfolioSliderList"></div>
             </div>
         </section>
-
-        <!-- REDESIGNED CLASSIC VERSION BUTTON -->
-        <div class="pt-4 pb-2 flex justify-center">
-            <a href="https://sites.google.com/view/kittituttttt/home"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="group relative inline-flex items-center gap-4 px-6 py-3.5 rounded-full p-[2px] bg-gradient-to-r from-sky-400 via-fuchsia-400 to-pink-400 shadow-lg shadow-sky-400/20 hover:shadow-pink-400/35 hover:-translate-y-0.5 transition-all duration-300">
-                <div class="flex items-center gap-3.5 px-5 py-2.5 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl transition-colors duration-300 group-hover:bg-white dark:group-hover:bg-slate-900">
-                    <span class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-400/20 via-purple-400/20 to-pink-400/20 border border-sky-300/40 dark:border-sky-400/30 flex items-center justify-center text-sky-500 dark:text-sky-300 group-hover:scale-110 transition-transform duration-300 shrink-0">
-                        <i class="fa-solid fa-clock-rotate-left text-base"></i>
-                    </span>
-                    <div class="text-left leading-tight pr-1">
-                        <div class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">เยี่ยมชมเว็บไซต์เวอร์ชั่นเก่า</div>
-                        <div class="text-[10px] font-semibold tracking-[0.18em] uppercase pastel-rgb-text">KT ARCHIVES &bull; CLASSIC VERSION</div>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-pink-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 ml-1"></i>
-                </div>
-            </a>
         </div>
     </main>
 
     <!-- =========================================================
          PAGE 2: AWARD (#page-award)
     ========================================================= -->
-    <main id="page-award" class="app-page hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6 sm:space-y-8">
+    <main id="page-award" class="app-page hidden flex-1 w-full pt-0 pb-5 sm:pb-7 space-y-6 sm:space-y-8">
         <div id="award-top"></div>
 
-        <!-- AWARD HERO BANNER -->
-        <section class="hero-perspective">
-            <div class="hero-banner-card js-hero-tilt w-full relative">
-                <div class="hero-glare"></div>
-                <div class="hero-particles"></div>
-                <div class="online-badge">
-                    <span class="online-dot"></span>
-                    <span>SYSTEM ONLINE</span>
+        <!-- UNIFIED FULL-BLEED AWARD HERO BANNER + MARQUEE -->
+        <section class="w-full rounded-none border-0 shadow-none overflow-hidden !mt-0">
+            <div class="hero-perspective">
+                <div class="hero-banner-card js-hero-tilt w-full relative rounded-none border-0 shadow-none">
+                    <div class="hero-glare"></div>
+                    <div class="hero-particles"></div>
+                    <div class="online-badge">
+                        <span class="online-dot"></span>
+                        <span>SYSTEM ONLINE</span>
+                    </div>
+                    <img src="https://lh3.googleusercontent.com/d/1is_Is83NP9O6C1I4ozZgjik_P24FGbNa"
+                         onerror="this.src='https://placehold.co/1200x400/fde68a/0f172a?text=KT+ARCHIVES+AWARD'"
+                         alt="KT ARCHIVES Award Banner"
+                         class="w-full h-full object-cover">
                 </div>
-                <img src="https://lh3.googleusercontent.com/d/1is_Is83NP9O6C1I4ozZgjik_P24FGbNa"
-                     onerror="this.src='https://placehold.co/1200x400/fde68a/0f172a?text=KT+ARCHIVES+AWARD'"
-                     alt="KT ARCHIVES Award Banner"
-                     class="w-full h-full object-cover">
             </div>
-        </section>
-
-        <!-- CAPSULE NAVIGATION BAR (AWARD — BELOW HERO BANNER) -->
-        <nav aria-label="Award Navigation" class="w-full flex justify-center">
-            <div class="pill-nav-rail no-scrollbar">
-                <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
-                    <i class="fa-solid fa-bars text-rose-500"></i>
-                    <span>MENU</span>
-                </button>
-                <span class="pill-nav-divider" aria-hidden="true"></span>
-                <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn"><i class="fa-solid fa-house"></i><span>HOME</span></button>
-                <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn active"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
-                <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
-                <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
-                <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
-                <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
-                <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
-                <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
-            </div>
-        </nav>
-
-        <!-- AWARD MARQUEE ANNOUNCEMENT -->
-        <section class="glass-card px-4 py-2.5 flex items-center gap-3 overflow-hidden">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-amber-400 to-rose-400 text-white shrink-0 shadow-sm">
-                <i class="fa-solid fa-trophy mr-1"></i>AWARD
-            </span>
-            <div class="marquee-box flex-1">
-                <div class="marquee-track">
-                    <span class="marquee-rgb-text text-sm sm:text-base">
-                        (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
-                    </span>
-                    <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
-                        (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
-                    </span>
+            <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         alt="KT ARCHIVES"
+                         class="marquee-logo-frameless">
+                    <span class="marquee-divider" aria-hidden="true"></span>
+                    <div class="marquee-box flex-1">
+                        <div class="marquee-track">
+                            <span class="marquee-rgb-text text-sm sm:text-base">
+                                (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
+                            </span>
+                            <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
+                                (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5 FULL-WIDTH AWARD TOPIC CARDS -->
-        <div class="space-y-7">
-            <!-- Topic 1 -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
+            <!-- CAPSULE NAVIGATION BAR (AWARD — BELOW HERO + MARQUEE) -->
+            <nav aria-label="Award Navigation" class="w-full flex justify-center">
+                <div class="pill-nav-rail no-scrollbar">
+                    <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
+                        <i class="fa-solid fa-bars text-rose-500"></i>
+                        <span>MENU</span>
+                    </button>
+                    <span class="pill-nav-divider" aria-hidden="true"></span>
+                    <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn"><i class="fa-solid fa-house"></i><span>HOME</span></button>
+                    <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn active"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
+                    <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
+                    <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
+                    <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
+                    <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
+                    <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
+                    <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
+                </div>
+            </nav>
+
+            <!-- 5 FULL-WIDTH AWARD TOPIC CARDS -->
+            <div class="space-y-7">
             <article class="award-topic-card">
                 <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
                     <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
@@ -1120,70 +1390,74 @@
                 </button>
             </div>
         </section>
+        </div>
     </main>
 
     <!-- =========================================================
          PAGE 3: ACTIVITIES (#page-activities)
     ========================================================= -->
-    <main id="page-activities" class="app-page hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6 sm:space-y-8">
+    <main id="page-activities" class="app-page hidden flex-1 w-full pt-0 pb-5 sm:pb-7 space-y-6 sm:space-y-8">
         <div id="activities-top"></div>
 
-        <!-- ACTIVITIES HERO BANNER -->
-        <section class="hero-perspective">
-            <div class="hero-banner-card js-hero-tilt w-full relative">
-                <div class="hero-glare"></div>
-                <div class="hero-particles"></div>
-                <div class="online-badge">
-                    <span class="online-dot"></span>
-                    <span>ACTIVITIES ONLINE</span>
+        <!-- UNIFIED FULL-BLEED ACTIVITIES HERO BANNER + MARQUEE -->
+        <section class="w-full rounded-none border-0 shadow-none overflow-hidden !mt-0">
+            <div class="hero-perspective">
+                <div class="hero-banner-card js-hero-tilt w-full relative rounded-none border-0 shadow-none">
+                    <div class="hero-glare"></div>
+                    <div class="hero-particles"></div>
+                    <div class="online-badge">
+                        <span class="online-dot"></span>
+                        <span>ACTIVITIES ONLINE</span>
+                    </div>
+                    <img src="https://lh3.googleusercontent.com/d/1PlZ0gBFa2kWzCNrUQmFMrJ7ukOJqnyfZ"
+                         onerror="this.src='https://placehold.co/1200x400/bae6fd/0f172a?text=KT+ARCHIVES+ACTIVITIES'"
+                         alt="KT ARCHIVES Activities Hero Banner"
+                         class="w-full h-full object-cover">
                 </div>
-                <img src="https://lh3.googleusercontent.com/d/1PlZ0gBFa2kWzCNrUQmFMrJ7ukOJqnyfZ"
-                     onerror="this.src='https://placehold.co/1200x400/bae6fd/0f172a?text=KT+ARCHIVES+ACTIVITIES'"
-                     alt="KT ARCHIVES Activities Hero Banner"
-                     class="w-full h-full object-cover">
             </div>
-        </section>
-
-        <!-- CAPSULE NAVIGATION BAR (ACTIVITIES — BELOW HERO BANNER) -->
-        <nav aria-label="Activities Navigation" class="w-full flex justify-center">
-            <div class="pill-nav-rail no-scrollbar">
-                <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
-                    <i class="fa-solid fa-bars text-rose-500"></i>
-                    <span>MENU</span>
-                </button>
-                <span class="pill-nav-divider" aria-hidden="true"></span>
-                <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn"><i class="fa-solid fa-house"></i><span>HOME</span></button>
-                <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
-                <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn active"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
-                <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
-                <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
-                <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
-                <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
-                <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
-            </div>
-        </nav>
-
-        <!-- ACTIVITIES MARQUEE ANNOUNCEMENT -->
-        <section class="glass-card px-4 py-2.5 flex items-center gap-3 overflow-hidden">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-sky-400 to-pink-400 text-white shrink-0 shadow-sm">
-                <i class="fa-solid fa-calendar-check mr-1"></i>ACTIVITIES
-            </span>
-            <div class="marquee-box flex-1">
-                <div class="marquee-track">
-                    <span class="marquee-rgb-text text-sm sm:text-base">
-                        (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
-                    </span>
-                    <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
-                        (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
-                    </span>
+            <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         alt="KT ARCHIVES"
+                         class="marquee-logo-frameless">
+                    <span class="marquee-divider" aria-hidden="true"></span>
+                    <div class="marquee-box flex-1">
+                        <div class="marquee-track">
+                            <span class="marquee-rgb-text text-sm sm:text-base">
+                                (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
+                            </span>
+                            <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
+                                (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนึงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5 FULL-WIDTH ACTIVITIES TOPIC CARDS -->
-        <div class="space-y-7">
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
+            <!-- CAPSULE NAVIGATION BAR (ACTIVITIES — BELOW HERO + MARQUEE) -->
+            <nav aria-label="Activities Navigation" class="w-full flex justify-center">
+                <div class="pill-nav-rail no-scrollbar">
+                    <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
+                        <i class="fa-solid fa-bars text-rose-500"></i>
+                        <span>MENU</span>
+                    </button>
+                    <span class="pill-nav-divider" aria-hidden="true"></span>
+                    <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn"><i class="fa-solid fa-house"></i><span>HOME</span></button>
+                    <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
+                    <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn active"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
+                    <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
+                    <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
+                    <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
+                    <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
+                    <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
+                </div>
+            </nav>
+
+            <!-- 5 FULL-WIDTH ACTIVITIES TOPIC CARDS -->
+            <div class="space-y-7">
                     <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
                         <i class="fa-solid fa-calendar-check mr-1.5"></i>หัวข้อที่ 1 — กิจกรรมและโครงการ
                     </span>
@@ -1250,70 +1524,74 @@
                 <span>กลับสู่หน้าหลัก (HOME)</span>
             </button>
         </div>
+        </div>
     </main>
 
     <!-- =========================================================
          PAGE 4: DESIGN (#page-design)
     ========================================================= -->
-    <main id="page-design" class="app-page hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6 sm:space-y-8">
+    <main id="page-design" class="app-page hidden flex-1 w-full pt-0 pb-5 sm:pb-7 space-y-6 sm:space-y-8">
         <div id="design-top"></div>
 
-        <!-- DESIGN HERO BANNER -->
-        <section class="hero-perspective">
-            <div class="hero-banner-card js-hero-tilt w-full relative">
-                <div class="hero-glare"></div>
-                <div class="hero-particles"></div>
-                <div class="online-badge">
-                    <span class="online-dot"></span>
-                    <span>DESIGN ONLINE</span>
+        <!-- UNIFIED FULL-BLEED DESIGN HERO BANNER + MARQUEE -->
+        <section class="w-full rounded-none border-0 shadow-none overflow-hidden !mt-0">
+            <div class="hero-perspective">
+                <div class="hero-banner-card js-hero-tilt w-full relative rounded-none border-0 shadow-none">
+                    <div class="hero-glare"></div>
+                    <div class="hero-particles"></div>
+                    <div class="online-badge">
+                        <span class="online-dot"></span>
+                        <span>DESIGN ONLINE</span>
+                    </div>
+                    <img src="https://lh3.googleusercontent.com/d/1ieRw-oggU3kLt2SWeB7Qv9f9sm5RaPvt"
+                         onerror="this.src='https://placehold.co/1200x400/fbcfe8/0f172a?text=KT+ARCHIVES+DESIGN'"
+                         alt="KT ARCHIVES Design Hero Banner"
+                         class="w-full h-full object-cover">
                 </div>
-                <img src="https://lh3.googleusercontent.com/d/1ieRw-oggU3kLt2SWeB7Qv9f9sm5RaPvt"
-                     onerror="this.src='https://placehold.co/1200x400/fbcfe8/0f172a?text=KT+ARCHIVES+DESIGN'"
-                     alt="KT ARCHIVES Design Hero Banner"
-                     class="w-full h-full object-cover">
             </div>
-        </section>
-
-        <!-- CAPSULE NAVIGATION BAR (DESIGN — BELOW HERO BANNER) -->
-        <nav aria-label="Design Navigation" class="w-full flex justify-center">
-            <div class="pill-nav-rail no-scrollbar">
-                <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
-                    <i class="fa-solid fa-bars text-rose-500"></i>
-                    <span>MENU</span>
-                </button>
-                <span class="pill-nav-divider" aria-hidden="true"></span>
-                <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn"><i class="fa-solid fa-house"></i><span>HOME</span></button>
-                <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
-                <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
-                <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn active"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
-                <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
-                <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
-                <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
-                <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
-            </div>
-        </nav>
-
-        <!-- DESIGN MARQUEE ANNOUNCEMENT -->
-        <section class="glass-card px-4 py-2.5 flex items-center gap-3 overflow-hidden">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-pink-400 to-sky-400 text-white shrink-0 shadow-sm">
-                <i class="fa-solid fa-pen-nib mr-1"></i>DESIGN
-            </span>
-            <div class="marquee-box flex-1">
-                <div class="marquee-track">
-                    <span class="marquee-rgb-text text-sm sm:text-base">
-                        (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
-                    </span>
-                    <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
-                        (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
-                    </span>
+            <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         alt="KT ARCHIVES"
+                         class="marquee-logo-frameless">
+                    <span class="marquee-divider" aria-hidden="true"></span>
+                    <div class="marquee-box flex-1">
+                        <div class="marquee-track">
+                            <span class="marquee-rgb-text text-sm sm:text-base">
+                                (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
+                            </span>
+                            <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
+                                (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- PRESENTATION BOARD FRAME FOR DESIGN SHEET -->
-        <section class="w-full rounded-[24px] p-3 sm:p-5 bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-900/10 dark:shadow-black/40">
-            <div class="px-2 pb-3 mb-3 border-b border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2">
-                <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
+            <!-- CAPSULE NAVIGATION BAR (DESIGN — BELOW HERO + MARQUEE) -->
+            <nav aria-label="Design Navigation" class="w-full flex justify-center">
+                <div class="pill-nav-rail no-scrollbar">
+                    <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
+                        <i class="fa-solid fa-bars text-rose-500"></i>
+                        <span>MENU</span>
+                    </button>
+                    <span class="pill-nav-divider" aria-hidden="true"></span>
+                    <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn"><i class="fa-solid fa-house"></i><span>HOME</span></button>
+                    <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
+                    <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
+                    <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn active"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
+                    <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
+                    <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
+                    <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
+                    <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
+                </div>
+            </nav>
+
+            <!-- PRESENTATION BOARD FRAME FOR DESIGN SHEET -->
+            <section class="w-full rounded-[24px] p-3 sm:p-5 bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-900/10 dark:shadow-black/40">
                     <i class="fa-solid fa-palette mr-1.5"></i>รวมผลงานออกแบบกราฟิกและสื่อสร้างสรรค์ (DESIGN SHEET)
                 </span>
                 <span class="text-[11px] opacity-60">DESIGN #01</span>
@@ -1333,70 +1611,74 @@
                 <span>กลับสู่หน้าหลัก (HOME)</span>
             </button>
         </div>
+        </div>
     </main>
 
     <!-- =========================================================
          PAGE 5: GALLERY (#page-gallery)
     ========================================================= -->
-    <main id="page-gallery" class="app-page hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6 sm:space-y-8">
+    <main id="page-gallery" class="app-page hidden flex-1 w-full pt-0 pb-5 sm:pb-7 space-y-6 sm:space-y-8">
         <div id="gallery-top"></div>
 
-        <!-- GALLERY HERO BANNER -->
-        <section class="hero-perspective">
-            <div class="hero-banner-card js-hero-tilt w-full relative bg-gradient-to-br from-sky-200 to-pink-200">
-                <div class="hero-glare"></div>
-                <div class="hero-particles"></div>
-                <div class="online-badge">
-                    <span class="online-dot"></span>
-                    <span>GALLERY ONLINE</span>
+        <!-- UNIFIED FULL-BLEED GALLERY HERO BANNER + MARQUEE -->
+        <section class="w-full rounded-none border-0 shadow-none overflow-hidden !mt-0">
+            <div class="hero-perspective">
+                <div class="hero-banner-card js-hero-tilt w-full relative rounded-none border-0 shadow-none bg-gradient-to-br from-sky-200 to-pink-200">
+                    <div class="hero-glare"></div>
+                    <div class="hero-particles"></div>
+                    <div class="online-badge">
+                        <span class="online-dot"></span>
+                        <span>GALLERY ONLINE</span>
+                    </div>
+                    <img src="https://lh3.googleusercontent.com/d/1yswnAPvLwIGvrLY5NVZpHFVpOJuCqMvP"
+                         onerror="this.style.opacity='0'"
+                         alt="KT ARCHIVES Gallery Hero Banner"
+                         class="w-full h-full object-cover">
                 </div>
-                <img src="https://lh3.googleusercontent.com/d/1yswnAPvLwIGvrLY5NVZpHFVpOJuCqMvP"
-                     onerror="this.style.opacity='0'"
-                     alt="KT ARCHIVES Gallery Hero Banner"
-                     class="w-full h-full object-cover">
             </div>
-        </section>
-
-        <!-- CAPSULE NAVIGATION BAR (GALLERY — BELOW HERO BANNER) -->
-        <nav aria-label="Gallery Navigation" class="w-full flex justify-center">
-            <div class="pill-nav-rail no-scrollbar">
-                <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
-                    <i class="fa-solid fa-bars text-rose-500"></i>
-                    <span>MENU</span>
-                </button>
-                <span class="pill-nav-divider" aria-hidden="true"></span>
-                <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn"><i class="fa-solid fa-house"></i><span>HOME</span></button>
-                <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
-                <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
-                <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
-                <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
-                <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn active"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
-                <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
-                <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
-            </div>
-        </nav>
-
-        <!-- GALLERY MARQUEE ANNOUNCEMENT -->
-        <section class="glass-card px-4 py-2.5 flex items-center gap-3 overflow-hidden">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-sky-400 to-pink-400 text-white shrink-0 shadow-sm">
-                <i class="fa-solid fa-images mr-1"></i>GALLERY
-            </span>
-            <div class="marquee-box flex-1">
-                <div class="marquee-track">
-                    <span class="marquee-rgb-text text-sm sm:text-base">
-                        (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
-                    </span>
-                    <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
-                        (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
-                    </span>
+            <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         alt="KT ARCHIVES"
+                         class="marquee-logo-frameless">
+                    <span class="marquee-divider" aria-hidden="true"></span>
+                    <div class="marquee-box flex-1">
+                        <div class="marquee-track">
+                            <span class="marquee-rgb-text text-sm sm:text-base">
+                                (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
+                            </span>
+                            <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
+                                (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- PRESENTATION BOARD FRAME FOR GALLERY -->
-        <section class="w-full rounded-[24px] p-3 sm:p-5 bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-900/10 dark:shadow-black/40">
-            <div class="px-2 pb-3 mb-3 border-b border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2">
-                <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
+            <!-- CAPSULE NAVIGATION BAR (GALLERY — BELOW HERO + MARQUEE) -->
+            <nav aria-label="Gallery Navigation" class="w-full flex justify-center">
+                <div class="pill-nav-rail no-scrollbar">
+                    <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
+                        <i class="fa-solid fa-bars text-rose-500"></i>
+                        <span>MENU</span>
+                    </button>
+                    <span class="pill-nav-divider" aria-hidden="true"></span>
+                    <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn"><i class="fa-solid fa-house"></i><span>HOME</span></button>
+                    <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
+                    <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
+                    <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
+                    <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
+                    <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn active"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
+                    <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
+                    <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
+                </div>
+            </nav>
+
+            <!-- PRESENTATION BOARD FRAME FOR GALLERY -->
+            <section class="w-full rounded-[24px] p-3 sm:p-5 bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-900/10 dark:shadow-black/40">
                     <i class="fa-solid fa-camera-retro mr-1.5"></i>รวมภาพถ่ายและแกลเลอรีผลงาน (GALLERY)
                 </span>
                 <span class="text-[11px] opacity-60">GALLERY #01</span>
@@ -1416,70 +1698,74 @@
                 <span>กลับสู่หน้าหลัก (HOME)</span>
             </button>
         </div>
+        </div>
     </main>
 
     <!-- =========================================================
          PAGE 6: VIDEO (#page-video)
     ========================================================= -->
-    <main id="page-video" class="app-page hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6 sm:space-y-8">
+    <main id="page-video" class="app-page hidden flex-1 w-full pt-0 pb-5 sm:pb-7 space-y-6 sm:space-y-8">
         <div id="video-top"></div>
 
-        <!-- VIDEO HERO BANNER -->
-        <section class="hero-perspective">
-            <div class="hero-banner-card js-hero-tilt w-full relative">
-                <div class="hero-glare"></div>
-                <div class="hero-particles"></div>
-                <div class="online-badge">
-                    <span class="online-dot"></span>
-                    <span>VIDEO ONLINE</span>
+        <!-- UNIFIED FULL-BLEED VIDEO HERO BANNER + MARQUEE -->
+        <section class="w-full rounded-none border-0 shadow-none overflow-hidden !mt-0">
+            <div class="hero-perspective">
+                <div class="hero-banner-card js-hero-tilt w-full relative rounded-none border-0 shadow-none">
+                    <div class="hero-glare"></div>
+                    <div class="hero-particles"></div>
+                    <div class="online-badge">
+                        <span class="online-dot"></span>
+                        <span>VIDEO ONLINE</span>
+                    </div>
+                    <img data-gdrive-id="1zJatYx6wTCLvLxU3EyydYxF9LW3in8JY"
+                         onerror="this.src='https://placehold.co/1200x400/bae6fd/0f172a?text=KT+ARCHIVES+VIDEO'"
+                         alt="KT ARCHIVES Video Hero Banner"
+                         class="w-full h-full object-cover">
                 </div>
-                <img data-gdrive-id="1zJatYx6wTCLvLxU3EyydYxF9LW3in8JY"
-                     onerror="this.src='https://placehold.co/1200x400/bae6fd/0f172a?text=KT+ARCHIVES+VIDEO'"
-                     alt="KT ARCHIVES Video Hero Banner"
-                     class="w-full h-full object-cover">
             </div>
-        </section>
-
-        <!-- CAPSULE NAVIGATION BAR (VIDEO — BELOW HERO BANNER) -->
-        <nav aria-label="Video Navigation" class="w-full flex justify-center">
-            <div class="pill-nav-rail no-scrollbar">
-                <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
-                    <i class="fa-solid fa-bars text-rose-500"></i>
-                    <span>MENU</span>
-                </button>
-                <span class="pill-nav-divider" aria-hidden="true"></span>
-                <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn"><i class="fa-solid fa-house"></i><span>HOME</span></button>
-                <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
-                <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
-                <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
-                <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn active"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
-                <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
-                <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
-                <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
-            </div>
-        </nav>
-
-        <!-- VIDEO MARQUEE ANNOUNCEMENT -->
-        <section class="glass-card px-4 py-2.5 flex items-center gap-3 overflow-hidden">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-rose-500 to-pink-400 text-white shrink-0 shadow-sm">
-                <i class="fa-solid fa-video mr-1"></i>VIDEO
-            </span>
-            <div class="marquee-box flex-1">
-                <div class="marquee-track">
-                    <span class="marquee-rgb-text text-sm sm:text-base">
-                        (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
-                    </span>
-                    <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
-                        (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
-                    </span>
+            <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         alt="KT ARCHIVES"
+                         class="marquee-logo-frameless">
+                    <span class="marquee-divider" aria-hidden="true"></span>
+                    <div class="marquee-box flex-1">
+                        <div class="marquee-track">
+                            <span class="marquee-rgb-text text-sm sm:text-base">
+                                (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
+                            </span>
+                            <span class="marquee-rgb-text text-sm sm:text-base" aria-hidden="true">
+                                (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp; (เนื้อหาอาจะดูทางการนิดนคงนะงับ เนื่อจาก ก็อปปี้ เพส มาจากพอร์ตโฟลิโอ้ อิอิ้ ) &nbsp;&bull;&nbsp;
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6 FULL-WIDTH VIDEO TOPIC CARDS -->
-        <div class="space-y-7">
-            <!-- Topic 1 -->
-            <article class="award-topic-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
+            <!-- CAPSULE NAVIGATION BAR (VIDEO — BELOW HERO + MARQUEE) -->
+            <nav aria-label="Video Navigation" class="w-full flex justify-center">
+                <div class="pill-nav-rail no-scrollbar">
+                    <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
+                        <i class="fa-solid fa-bars text-rose-500"></i>
+                        <span>MENU</span>
+                    </button>
+                    <span class="pill-nav-divider" aria-hidden="true"></span>
+                    <button type="button" data-page="home" data-scroll="#home-top" class="pill-nav-btn"><i class="fa-solid fa-house"></i><span>HOME</span></button>
+                    <button type="button" data-page="award" data-scroll="#award-top" class="pill-nav-btn"><i class="fa-solid fa-trophy"></i><span>AWARD</span></button>
+                    <button type="button" data-page="activities" data-scroll="#activities-top" class="pill-nav-btn"><i class="fa-solid fa-calendar-check"></i><span>ACTIVITIES</span></button>
+                    <button type="button" data-page="design" data-scroll="#design-top" class="pill-nav-btn"><i class="fa-solid fa-pen-nib"></i><span>DESIGN</span></button>
+                    <button type="button" data-page="video" data-scroll="#video-top" class="pill-nav-btn active"><i class="fa-solid fa-video"></i><span>VIDEO</span></button>
+                    <button type="button" data-page="gallery" data-scroll="#gallery-top" class="pill-nav-btn"><i class="fa-solid fa-images"></i><span>GALLERY</span></button>
+                    <button type="button" class="pill-nav-btn js-open-treasury"><i class="fa-solid fa-box-archive"></i><span>TREASURY</span></button>
+                    <button type="button" data-page="home" data-scroll="#chat-hub" class="pill-nav-btn"><i class="fa-solid fa-robot"></i><span>CHAT AI</span></button>
+                </div>
+            </nav>
+
+            <!-- 6 FULL-WIDTH VIDEO TOPIC CARDS -->
+            <div class="space-y-7">
                 <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
                     <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
                         <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 1 — ผลงานวิดีโอ
@@ -1623,6 +1909,7 @@
                 <span>กลับสู่หน้าหลัก (HOME)</span>
             </button>
         </div>
+        </div>
     </main>
 
     <!-- FOOTER -->
@@ -1661,23 +1948,23 @@
                 <img src="https://lh3.googleusercontent.com/d/16NTxH3qhb_46de1Y58yCizmesNX7brwn"
                      onerror="this.src='https://placehold.co/600x220/93c5fd/0f172a?text=KT+ARCHIVES'"
                      alt="Admin Banner" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/25 to-transparent flex items-end p-5">
-                    <h3 class="text-white font-bold text-base sm:text-lg flex items-center gap-2 drop-shadow">
-                        <i class="fa-solid fa-shield-halved text-pink-300"></i>
-                        <span>ระบบหลังบ้าน</span>
-                    </h3>
-                </div>
                 <button id="closeAdminBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white text-slate-800 shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
             <form id="adminLoginForm" class="p-6 space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-slate-200/80 dark:border-slate-700/80">
+                    <span class="w-8 h-8 rounded-lg bg-amber-500/10 dark:bg-amber-400/10 border border-amber-500/20 dark:border-amber-300/20 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-shield-halved text-amber-600 dark:text-amber-300 text-sm"></i>
+                    </span>
+                    <h3 class="font-bold text-base sm:text-lg tracking-wide text-slate-900 dark:text-slate-100">ระบบหลังบ้าน</h3>
+                </div>
                 <div>
                     <label class="block text-xs font-bold tracking-wider mb-1.5 opacity-75">USERNAME</label>
                     <div class="relative">
                         <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                         <input id="adminUser" type="text" required autocomplete="off"
-                               class="w-full pl-9 pr-4 py-3 rounded-xl border outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-300/40 text-sm transition"
+                               class="w-full pl-9 pr-4 py-3 rounded-xl border outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-400/25 text-sm transition"
                                style="background: var(--modal-card-bg); border-color: var(--modal-card-border);">
                     </div>
                 </div>
@@ -1686,18 +1973,18 @@
                     <div class="relative">
                         <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                         <input id="adminPass" type="password" required autocomplete="off"
-                               class="w-full pl-9 pr-10 py-3 rounded-xl border outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-300/40 text-sm transition"
+                               class="w-full pl-9 pr-10 py-3 rounded-xl border outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-400/25 text-sm transition"
                                style="background: var(--modal-card-bg); border-color: var(--modal-card-border);">
                         <button id="toggleAdminPassBtn" type="button" aria-label="แสดง/ซ่อนรหัสผ่าน"
-                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-500 transition cursor-pointer">
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition cursor-pointer">
                             <i class="fa-solid fa-eye text-xs"></i>
                         </button>
                     </div>
                 </div>
                 <div id="adminMsg" class="hidden text-xs font-medium px-3 py-2 rounded-xl"></div>
                 <button type="submit"
-                        class="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-pink-500 via-fuchsia-400 to-sky-400 shadow-lg hover:opacity-95 transition cursor-pointer flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-right-to-bracket"></i>
+                        class="w-full py-3 rounded-xl font-semibold text-sm tracking-wide bg-slate-900 text-slate-50 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket text-xs"></i>
                     <span>เข้าสู่ระบบ</span>
                 </button>
             </form>
@@ -1710,23 +1997,23 @@
                 <img src="https://lh3.googleusercontent.com/d/16NTxH3qhb_46de1Y58yCizmesNX7brwn"
                      onerror="this.src='https://placehold.co/600x220/93c5fd/0f172a?text=TREASURY'"
                      alt="Treasury Banner" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/25 to-transparent flex items-end p-5">
-                    <h3 class="text-white font-bold text-base sm:text-lg flex items-center gap-2 drop-shadow">
-                        <i class="fa-solid fa-box-archive text-sky-300"></i>
-                        <span>คลังเอกสารส่วนตัว (TREASURY)</span>
-                    </h3>
-                </div>
                 <button id="closeTreasuryBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white text-slate-800 shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
             <form id="treasuryLoginForm" class="p-6 space-y-4">
+                <div class="flex items-center gap-3 pb-3 border-b border-slate-200/70 dark:border-slate-700/70">
+                    <span class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-500 dark:text-sky-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-box-archive text-sm"></i>
+                    </span>
+                    <h3 class="font-bold text-base sm:text-lg tracking-wide" style="color: var(--text-main);">คลังเอกสารส่วนตัว (TREASURY)</h3>
+                </div>
                 <div>
                     <label class="block text-xs font-bold tracking-wider mb-1.5 opacity-75">USERNAME</label>
                     <div class="relative">
                         <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                         <input id="treasuryUser" type="text" required autocomplete="off"
-                               class="w-full pl-9 pr-4 py-3 rounded-xl border outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-300/40 text-sm transition"
+                               class="w-full pl-9 pr-4 py-3 rounded-xl border outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-300/30 text-sm transition"
                                style="background: var(--modal-card-bg); border-color: var(--modal-card-border);">
                     </div>
                 </div>
@@ -1735,7 +2022,7 @@
                     <div class="relative">
                         <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                         <input id="treasuryPass" type="password" required autocomplete="off"
-                               class="w-full pl-9 pr-10 py-3 rounded-xl border outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-300/40 text-sm transition"
+                               class="w-full pl-9 pr-10 py-3 rounded-xl border outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-300/30 text-sm transition"
                                style="background: var(--modal-card-bg); border-color: var(--modal-card-border);">
                         <button id="toggleTreasuryPassBtn" type="button" aria-label="แสดง/ซ่อนรหัสผ่าน"
                                 class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-500 transition cursor-pointer">
@@ -1745,7 +2032,7 @@
                 </div>
                 <div id="treasuryMsg" class="hidden text-xs font-medium px-3 py-2 rounded-xl"></div>
                 <button type="submit"
-                        class="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-pink-500 via-fuchsia-400 to-sky-400 shadow-lg hover:opacity-95 transition cursor-pointer flex items-center justify-center gap-2">
+                        class="w-full py-3 rounded-xl font-bold text-sm bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer flex items-center justify-center gap-2">
                     <i class="fa-solid fa-right-to-bracket"></i>
                     <span>เข้าสู่ระบบ</span>
                 </button>
@@ -1759,17 +2046,18 @@
                 <img src="https://lh3.googleusercontent.com/d/16NTxH3qhb_46de1Y58yCizmesNX7brwn"
                      onerror="this.src='https://placehold.co/600x220/93c5fd/0f172a?text=KT+ARCHIVES'"
                      alt="Settings Banner" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/25 to-transparent flex items-end p-5">
-                    <h3 class="text-white font-bold text-base sm:text-lg flex items-center gap-2 drop-shadow">
-                        <i class="fa-solid fa-sliders text-sky-300"></i>
-                        <span>การตั้งค่า (Settings)</span>
-                    </h3>
-                </div>
                 <button id="closeSettingsBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white text-slate-800 shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
             <div class="p-5 space-y-3.5">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-slate-200/80 dark:border-slate-700/80">
+                    <span class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-500 dark:text-sky-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-sliders text-sm"></i>
+                    </span>
+                    <h3 class="font-bold text-base sm:text-lg tracking-wide" style="color: var(--text-main);">การตั้งค่า (Settings)</h3>
+                </div>
+
                 <div class="modal-setting-card flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-circle-half-stroke"></i></div>
@@ -1797,6 +2085,39 @@
                         <span class="kt-slider lang-slider"><span>TH</span><span>EN</span></span>
                     </label>
                 </div>
+
+                <!-- Visitor Counter Card (Starts at 870) -->
+                <div class="modal-setting-card flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-500 dark:text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm">ยอดผู้เข้าชมเว็บไซต์</div>
+                            <div class="text-[11px] opacity-65">Total Visitors</div>
+                        </div>
+                    </div>
+                    <div id="visitorCountDisplay" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-400/30">
+                        870 คน
+                    </div>
+                </div>
+
+                <!-- Visit Classic Website Button -->
+                <a href="https://sites.google.com/view/kittituttttt/home"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="modal-setting-card group flex items-center justify-between gap-3 hover:border-sky-400/60 transition cursor-pointer no-underline">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <div class="leading-tight">
+                            <div class="font-semibold text-sm" style="color: var(--text-main);">เยี่ยมชมเว็บไซต์เก่า</div>
+                            <div class="text-[10px] font-medium tracking-[0.16em] uppercase opacity-65">KT ARCHIVES &middot; CLASSIC VERSION</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+                </a>
 
                 <div class="modal-setting-card space-y-2.5">
                     <div class="flex items-center gap-2 font-semibold text-sm">
@@ -1905,6 +2226,23 @@
                 { text: 'ภาพยนตร์สั้น เรื่อง สลับจิต', award: false, isTrophy: false }
             ];
 
+            // Configure safe Google Drive logo fallback (lh3 -> drive.google.com/thumbnail -> hide gracefully)
+            document.querySelectorAll('img[data-gdrive-logo]').forEach((img) => {
+                const fileId = img.getAttribute('data-gdrive-logo');
+                if (!fileId) return;
+                const primaryUrl = `https://lh3.googleusercontent.com/d/${fileId}`;
+                const thumbUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w256`;
+                img.onerror = function () {
+                    if (!this.dataset.fallbackApplied) {
+                        this.dataset.fallbackApplied = '1';
+                        this.src = thumbUrl;
+                    } else {
+                        this.style.display = 'none';
+                    }
+                };
+                if (!img.src) img.src = primaryUrl;
+            });
+
             // SPA Page Switcher
             const pageHome = document.getElementById('page-home');
             const pageAward = document.getElementById('page-award');
@@ -1921,6 +2259,21 @@
                 if (id) {
                     img.src = 'https://lh3.googleusercontent.com/d/' + id;
                 }
+            });
+
+            // Safe fallback chain for Google Drive marquee logos
+            document.querySelectorAll('img[data-logo-fallback]').forEach((img) => {
+                const driveId = img.getAttribute('data-logo-fallback');
+                if (!driveId) return;
+                img.addEventListener('error', function onLogoError() {
+                    if (!img.dataset.fallbackAttempted) {
+                        img.dataset.fallbackAttempted = '1';
+                        img.src = `https://drive.google.com/thumbnail?id=${driveId}&sz=w240`;
+                    } else {
+                        img.removeEventListener('error', onLogoError);
+                        img.style.display = 'none';
+                    }
+                });
             });
 
             function switchPage(pageName, scrollSelector, withWarp = false) {
@@ -2264,6 +2617,31 @@
             const settingsModal = document.getElementById('settingsModal');
             document.getElementById('openSettingsBtn').addEventListener('click', () => { settingsModal.classList.remove('hidden'); settingsModal.classList.add('flex'); });
             document.getElementById('closeSettingsBtn').addEventListener('click', () => { settingsModal.classList.add('hidden'); settingsModal.classList.remove('flex'); });
+
+            // Visitor Counter (starts from 870, increments once per session)
+            (function initVisitorCounter() {
+                const STORAGE_KEY = 'kt_archives_visitors';
+                const SESSION_KEY = 'kt_archives_visited';
+                const BASE_COUNT = 870;
+                const displayEl = document.getElementById('visitorCountDisplay');
+                if (!displayEl) return;
+                try {
+                    let count = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+                    if (isNaN(count) || count < BASE_COUNT) {
+                        count = BASE_COUNT;
+                    }
+                    if (!sessionStorage.getItem(SESSION_KEY)) {
+                        count += 1;
+                        sessionStorage.setItem(SESSION_KEY, '1');
+                        localStorage.setItem(STORAGE_KEY, String(count));
+                    } else if (!localStorage.getItem(STORAGE_KEY)) {
+                        localStorage.setItem(STORAGE_KEY, String(count));
+                    }
+                    displayEl.textContent = `${count.toLocaleString('en-US')} คน`;
+                } catch (err) {
+                    displayEl.textContent = `${BASE_COUNT.toLocaleString('en-US')} คน`;
+                }
+            })();
 
             document.getElementById('themeToggleSwitch').addEventListener('change', (e) => {
                 const dark = e.target.checked;
